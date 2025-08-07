@@ -10,16 +10,35 @@ public class AuthenticationTable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer Auth_Id;
 
-    @Column(name = "user_id", nullable = false)
-    private String userId;
+    @Column(name = "email", nullable = false)
+    private String email;
 
-    @Column(length = 18)
+    @Column(length = 18, nullable=false)
     private String Password;
 
     @Column(name = "role_id")
     private Integer role_id;
+    
+    @Column(name = "member_id", length = 6, nullable = false, unique = true)
+    private String memberId;
 
-    public Integer getAuth_Id() {
+    public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getMemberId() {
+		return memberId;
+	}
+
+	public void setMemberId(String memberId) {
+		this.memberId = memberId;
+	}
+
+	public Integer getAuth_Id() {
         return Auth_Id;
     }
 
@@ -27,13 +46,6 @@ public class AuthenticationTable {
         Auth_Id = auth_Id;
     }
 
-    public String getUserId() {
-        return userId;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
-    }
 
     public String getPassword() {
         return Password;

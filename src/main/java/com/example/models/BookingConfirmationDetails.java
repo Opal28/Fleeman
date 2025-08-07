@@ -1,29 +1,42 @@
 package com.example.models;
+
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="Booking_Confirmation_Details")
+@Table(name = "Booking_Confirmation_Details")
 public class BookingConfirmationDetails {
-	
-	@Id
-	private Long bookingId;
-	private Short carId;
 
-	/*Getter-Setters*/
-	public Long getBookingId() {
-		return bookingId;
-	}
+    @Id
+    @Column(name = "booking_id")
+    private Long bookingId; // still the primary key
 
-	public void setBookingId(Long bookingId) {
-		this.bookingId = bookingId;
-	}
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "booking_id", referencedColumnName = "bookingId", insertable = false, updatable = false)
+    private BookingDetails booking; // this is your object
 
-	public Short getCarId() {
-		return carId;
-	}
+    @OneToOne
+    @JoinColumn(name = "car_id", nullable = false)
+    private CarDetails car;
 
-	public void setCarId(Short carId) {
-		this.carId = carId;
-	}
+    // Getters & Setters
+    public Long getBookingId() {
+        return bookingId;
+    }
+    public void setBookingId(Long bookingId) {
+        this.bookingId = bookingId;
+    }
 
+    public BookingDetails getBooking() {
+        return booking;
+    }
+    public void setBooking(BookingDetails booking) {
+        this.booking = booking;
+    }
+
+    public CarDetails getCar() {
+        return car;
+    }
+    public void setCar(CarDetails car) {
+        this.car = car;
+    }
 }

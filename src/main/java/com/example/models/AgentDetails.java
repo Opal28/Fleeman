@@ -27,7 +27,7 @@ public class AgentDetails {
 	
 	
 	@Column(unique=true,nullable=false)
-	private int Mobile_Number;	
+	private Long Mobile_Number;	
 	
 	private AuthRoles role;
 	
@@ -75,10 +75,10 @@ public class AgentDetails {
 		Email = email;
 	}
 	@Column(unique=true,nullable=false)
-	public int getMobile_Number() {
+	public Long getMobile_Number() {
 		return Mobile_Number;
 	}
-	public void setMobile_Number(int mobile_Number) {
+	public void setMobile_Number(Long mobile_Number) {
 		Mobile_Number = mobile_Number;
 	}
 

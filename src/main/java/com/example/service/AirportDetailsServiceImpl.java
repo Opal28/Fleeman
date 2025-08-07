@@ -22,10 +22,22 @@ public class AirportDetailsServiceImpl implements AirportDetailsService {
 		return repository.findByAirportId(id);
 	}
 
+	
+
 	@Override
-	public void deleteAirport(int id) {
-		 repository.deleteByAirportId(id);
-		
+	public List<AirportDetails> getByStateId(int stateId) {
+	    return repository.findByStateId(stateId);
 	}
+
+	@Override
+	public AirportDetails getByCode(String code) {
+	    return repository.findByAirportCode(code);
+	}
+
+	@Override
+	public List<AirportDetails> getByCityId(int cityId) {
+		return repository.findByCityId(cityId);
+	}
+	
 
 }

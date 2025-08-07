@@ -1,124 +1,123 @@
 package com.example.models;
+
 import java.sql.Date;
 import java.sql.Timestamp;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="InvoiceHeaderTable")
+@Table(name = "InvoiceHeaderTable")
 public class InvoiceHeaderTable {
-	
-	@Id
-	private Integer invoiceId;
-	
-	private Timestamp invoiceDate;
-	
-	private Integer bookingId;
-	
-	private Float rate;
-	
-	private Date handoverDate;
-	
-	private Date returnDate;
-	
-	@Column(length=60)
-	private String pickupLocation;
-	
-	@Column(length=60)
-	private String dropLocation;
-	
-	private Integer userId;
-	
-	private Short carId;
-	
-	private Float rentalAmount;
+    
+    @Id
+    private Integer invoiceId;
+    
+    private Timestamp invoiceDate;
+    
+    private Integer bookingId;
+    
+    private Float rate;
+    
+    private Date handoverDate;
+    
+    private Date returnDate; // Scheduled return date
+    
+    private Date actualReturnDate; // New column for actual return date
+    
+    @Column(length = 60)
+    private String pickupLocation;
+    
+    @Column(length = 60)
+    private String dropLocation;
+    
+    @OneToOne
+    @JoinColumn(name = "member_id", referencedColumnName = "member_id", foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
+    private MemberDetails member;
 
-	/*Getter-Setters*/
-	public Integer getInvoiceId() {
-		return invoiceId;
-	}
 
-	public void setInvoiceId(Integer invoiceId) {
-		this.invoiceId = invoiceId;
-	}
+    
+    private Short carId;
+    
+    private Float rentalAmount;
 
-	public Timestamp getInvoiceDate() {
-		return invoiceDate;
-	}
+    /* Getters and Setters */
+    public Integer getInvoiceId() {
+        return invoiceId;
+    }
+    public void setInvoiceId(Integer invoiceId) {
+        this.invoiceId = invoiceId;
+    }
 
-	public void setInvoiceDate(Timestamp invoiceDate) {
-		this.invoiceDate = invoiceDate;
-	}
+    public Timestamp getInvoiceDate() {
+        return invoiceDate;
+    }
+    public void setInvoiceDate(Timestamp invoiceDate) {
+        this.invoiceDate = invoiceDate;
+    }
 
-	public Integer getBookingId() {
-		return bookingId;
-	}
+    public Integer getBookingId() {
+        return bookingId;
+    }
+    public void setBookingId(Integer bookingId) {
+        this.bookingId = bookingId;
+    }
 
-	public void setBookingId(Integer bookingId) {
-		this.bookingId = bookingId;
-	}
+    public Float getRate() {
+        return rate;
+    }
+    public void setRate(Float rate) {
+        this.rate = rate;
+    }
 
-	public Float getRate() {
-		return rate;
-	}
+    public Date getHandoverDate() {
+        return handoverDate;
+    }
+    public void setHandoverDate(Date handoverDate) {
+        this.handoverDate = handoverDate;
+    }
 
-	public void setRate(Float rate) {
-		this.rate = rate;
-	}
+    public Date getReturnDate() {
+        return returnDate;
+    }
+    public void setReturnDate(Date returnDate) {
+        this.returnDate = returnDate;
+    }
 
-	public Date getHandoverDate() {
-		return handoverDate;
-	}
+    public Date getActualReturnDate() {
+        return actualReturnDate;
+    }
+    public void setActualReturnDate(Date actualReturnDate) {
+        this.actualReturnDate = actualReturnDate;
+    }
 
-	public void setHandoverDate(Date handoverDate) {
-		this.handoverDate = handoverDate;
-	}
+    public String getPickupLocation() {
+        return pickupLocation;
+    }
+    public void setPickupLocation(String pickupLocation) {
+        this.pickupLocation = pickupLocation;
+    }
 
-	public Date getReturnDate() {
-		return returnDate;
-	}
+    public String getDropLocation() {
+        return dropLocation;
+    }
+    public void setDropLocation(String dropLocation) {
+        this.dropLocation = dropLocation;
+    }
 
-	public void setReturnDate(Date returnDate) {
-		this.returnDate = returnDate;
-	}
+    public MemberDetails getMember() { return member; }
+    public void setMember(MemberDetails member) { this.member = member; }
 
-	public String getPickupLocation() {
-		return pickupLocation;
-	}
 
-	public void setPickupLocation(String pickupLocation) {
-		this.pickupLocation = pickupLocation;
-	}
+    public Short getCarId() {
+        return carId;
+    }
+    public void setCarId(Short carId) {
+        this.carId = carId;
+    }
 
-	public String getDropLocation() {
-		return dropLocation;
-	}
-
-	public void setDropLocation(String dropLocation) {
-		this.dropLocation = dropLocation;
-	}
-
-	public Integer getUserId() {
-		return userId;
-	}
-
-	public void setUserId(Integer userId) {
-		this.userId = userId;
-	}
-
-	public Short getCarId() {
-		return carId;
-	}
-
-	public void setCarId(Short carId) {
-		this.carId = carId;
-	}
-
-	public Float getRentalAmount() {
-		return rentalAmount;
-	}
-
-	public void setRentalAmount(Float rentalAmount) {
-		this.rentalAmount = rentalAmount;
-	}
-
+    public Float getRentalAmount() {
+        return rentalAmount;
+    }
+    public void setRentalAmount(Float rentalAmount) {
+        this.rentalAmount = rentalAmount;
+    }
 }

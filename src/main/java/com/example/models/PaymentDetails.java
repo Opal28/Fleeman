@@ -1,89 +1,84 @@
 package com.example.models;
+
 import java.sql.Date;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="Payment_Details")
+@Table(name = "Payment_Details")
 public class PaymentDetails {
-	
-	public enum PaymentType{
-		CREDIT_CARD, DEBIT_CARD, NET_BANKING, UPI, CASH
-	}
-	
-	public enum PaymentStatus{
-		SUCCESSFUL, FAILED
-	}
-	@Id
-	private String paymentId;
-	
-	private Long bookingId;
-	
-	private Date paymentDate;
-	
-	private String transactionId;
-	
-	private Float rentalAmount;
-	
-	@Enumerated(EnumType.STRING)
-	private PaymentType paymentType;	
-	
-	@Enumerated(EnumType.STRING)
-	private PaymentStatus paymentStatus;
 
-	public String getPaymentId() {
-		return paymentId;
-	}
+    public enum PaymentType {
+        CREDIT_CARD, DEBIT_CARD, NET_BANKING, UPI, CASH
+    }
 
-	public void setPaymentId(String paymentId) {
-		this.paymentId = paymentId;
-	}
+    public enum PaymentStatus {
+        SUCCESSFUL, FAILED
+    }
 
-	public Long getBookingId() {
-		return bookingId;
-	}
+    @Id
+    private String paymentId;
 
-	public void setBookingId(Long bookingId) {
-		this.bookingId = bookingId;
-	}
+    @OneToOne
+    @JoinColumn(name = "booking_id", referencedColumnName = "booking_id", foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
+    private BookingDetails booking; // full booking object instead of bookingId
 
-	public Date getPaymentDate() {
-		return paymentDate;
-	}
+    private Date paymentDate;
+    private String transactionId;
+    private Float rentalAmount;
 
-	public void setPaymentDate(Date paymentDate) {
-		this.paymentDate = paymentDate;
-	}
+    @Enumerated(EnumType.STRING)
+    private PaymentType paymentType;
 
-	public String getTransactionId() {
-		return transactionId;
-	}
+    @Enumerated(EnumType.STRING)
+    private PaymentStatus paymentStatus;
 
-	public void setTransactionId(String transactionId) {
-		this.transactionId = transactionId;
-	}
+    // Getters and Setters
+    public String getPaymentId() {
+        return paymentId;
+    }
+    public void setPaymentId(String paymentId) {
+        this.paymentId = paymentId;
+    }
 
-	public Float getRentalAmount() {
-		return rentalAmount;
-	}
+    public BookingDetails getBooking() {
+        return booking;
+    }
+    public void setBooking(BookingDetails booking) {
+        this.booking = booking;
+    }
 
-	public void setRentalAmount(Float rentalAmount) {
-		this.rentalAmount = rentalAmount;
-	}
+    public Date getPaymentDate() {
+        return paymentDate;
+    }
+    public void setPaymentDate(Date paymentDate) {
+        this.paymentDate = paymentDate;
+    }
 
-	public PaymentType getPaymentType() {
-		return paymentType;
-	}
+    public String getTransactionId() {
+        return transactionId;
+    }
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
+    }
 
-	public void setPaymentType(PaymentType paymentType) {
-		this.paymentType = paymentType;
-	}
+    public Float getRentalAmount() {
+        return rentalAmount;
+    }
+    public void setRentalAmount(Float rentalAmount) {
+        this.rentalAmount = rentalAmount;
+    }
 
-	public PaymentStatus getPaymentStatus() {
-		return paymentStatus;
-	}
+    public PaymentType getPaymentType() {
+        return paymentType;
+    }
+    public void setPaymentType(PaymentType paymentType) {
+        this.paymentType = paymentType;
+    }
 
-	public void setPaymentStatus(PaymentStatus paymentStatus) {
-		this.paymentStatus = paymentStatus;
-	}
-	
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+    public void setPaymentStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
 }

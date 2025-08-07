@@ -3,6 +3,8 @@ package com.example.models;
 import jakarta.persistence.*;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 @Entity
 @Table(name = "Auth_Role")
 public class AuthRoles {
@@ -15,6 +17,7 @@ public class AuthRoles {
     private String role_name;
 
     @OneToMany(mappedBy = "role")
+    @JsonBackReference
     private List<MemberDetails> members;
 
     public int getRoleid() {

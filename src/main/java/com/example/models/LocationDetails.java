@@ -1,5 +1,6 @@
 package com.example.models;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.ConstraintMode;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ForeignKey;
@@ -19,9 +20,19 @@ public class LocationDetails {
 	private String Address;
 	private CityDetails city;
 	private StateDetails state;
+	@Column(name = "mobile_number")
+	private String mobileNumber;
+	//private AirportDetails airport;
 	
 	
-	
+//	@ManyToOne
+//	@JoinColumn(name = "airport_id",foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
+//	public AirportDetails getAirport() {
+//		return airport;
+//	}
+//	public void setAirport(AirportDetails airport) {
+//		this.airport = airport;
+//	}
 	@ManyToOne
 	@JoinColumn(name = "City_Id",foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
 	public CityDetails getCity() {
@@ -39,7 +50,6 @@ public class LocationDetails {
 	public void setState(StateDetails state) {
 		this.state = state;
 	}
-	
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -61,6 +71,20 @@ public class LocationDetails {
 	public void setAddress(String address) {
 		Address = address;
 	}
-	
-
+	public String getMobileNumber() {
+		return mobileNumber;
+	}
+	public void setMobileNumber(String MobileNumber) {
+		this.mobileNumber = MobileNumber;
+	}
+//	 @ManyToOne
+//	    @JoinColumn(name = "Airport_Id", foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
+//	    public AirportDetails getAirport() {
+//	        return airport;
+//	    }
+//
+//	    public void setAirport(AirportDetails airport) {
+//	        this.airport = airport;
+//	    }
+//	
 }

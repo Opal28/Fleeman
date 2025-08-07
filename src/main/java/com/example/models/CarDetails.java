@@ -13,14 +13,14 @@ public class CarDetails {
 	private String carName;
 	
 	@Column(length=60)
-	private String registrationNUmber;
+	private String registrationNumber;
 	
 	@Column(length=20)
 	private String fuelStatus;
 	
 	private Date maintenanceDate;
 	
-	@OneToOne
+	@ManyToOne
 	@JoinColumn(name = "vehicleId", foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
 	private VehicleDetails vehicleDetails;
 	
@@ -48,11 +48,11 @@ public class CarDetails {
 	}
 
 	public String getRegistrationNUmber() {
-		return registrationNUmber;
+		return registrationNumber;
 	}
 
-	public void setRegistrationNUmber(String registrationNUmber) {
-		this.registrationNUmber = registrationNUmber;
+	public void setRegistrationNUmber(String registrationNumber) {
+		this.registrationNumber = registrationNumber;
 	}
 
 	public String getFuelStatus() {

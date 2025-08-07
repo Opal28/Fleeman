@@ -2,13 +2,16 @@ package com.example.service;
 
 import java.util.List;
 
+import com.example.dto.LocationRequestDTO;
+import com.example.dto.LocationResponseDTO;
 import com.example.models.LocationDetails;
 
 public interface LocationDetailsService {
 	
-	 List<LocationDetails> getAllLocations();
-	    LocationDetails getById(int id);
-		List<LocationDetails> getByCityId(int cityId);
-		List<LocationDetails> getByStateId(int stateId);
+	 LocationDetails getLocationById(int locationId);
+        List<LocationDetails> getAllLocations();
+	    LocationResponseDTO getLocationsByCity(String city);
+	    LocationResponseDTO getLocationsByAirport(String airport);
+		LocationDetails addLocation(LocationRequestDTO dto);
 	   
 }

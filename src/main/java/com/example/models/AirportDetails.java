@@ -22,38 +22,7 @@ public class AirportDetails {
 	private String Airport_Name;
 	@Column(unique=true,nullable=false)
 	private String Airport_Code;
-	private CityDetails city;
-	private StateDetails state;
-	private LocationDetails location;
 	
-	
-	
-	@ManyToOne
-	@JoinColumn(name = "City_Id",foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))	
-	public CityDetails getCity() {
-		return city;
-	}
-	public void setCity(CityDetails city) {
-		this.city = city;
-	}
-	
-	@ManyToOne
-	@JoinColumn(name = "State_Id",foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
-	public StateDetails getState() {
-		return state;
-	}
-	public void setState(StateDetails state) {
-		this.state = state;
-	}
-	
-	@ManyToOne
-	@JoinColumn(name = "Location_Id" ,foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
-	public LocationDetails getLocation() {
-		return location;
-	}
-	public void setLocation(LocationDetails location) {
-		this.location = location;
-	}
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	public int getAirport_Id() {

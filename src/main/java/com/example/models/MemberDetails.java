@@ -3,6 +3,8 @@ package com.example.models;
 import jakarta.persistence.*;
 import java.util.Date;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 @Entity
 @Table(name = "Member_Details")
 public class MemberDetails {
@@ -27,9 +29,10 @@ public class MemberDetails {
         nullable = false,
         foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT)
     )
+    @JsonManagedReference
     private AuthRoles role;
 
-    @Column(name = "email", length = 20, nullable = false, unique = true)
+    @Column(name = "email", length = 100, nullable = false, unique = true)
     private String email;
 
     @Column(name = "mobile_number", nullable = false, unique=true)
@@ -78,7 +81,17 @@ public class MemberDetails {
         AMEX,
         DISCOVER
     }
+    @Column(nullable = false)
+    private boolean registered = false; 
 
+    
+    public boolean isRegistered() {
+        return registered;
+    }
+
+    public void setRegistered(boolean registered) {
+        this.registered = registered;
+    }
     public String getMemberId() {
         return memberId;
     }

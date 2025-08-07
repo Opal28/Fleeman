@@ -14,20 +14,20 @@ import com.example.models.AirportDetails;
 @Repository
 public interface AirportDetailsRepository extends JpaRepository<AirportDetails,Integer> {
 
-	@Query(value = "SELECT * FROM airportdetails WHERE airport_id = ?1", nativeQuery = true)
+	@Query(value = "SELECT * FROM airport_details WHERE airport_id = ?1", nativeQuery = true)
     AirportDetails findByAirportId(int airportId);
 
-    @Query(value = "SELECT * FROM airportdetails WHERE city_id = ?1", nativeQuery = true)
+    @Query(value = "SELECT * FROM airport_details WHERE city_id = ?1", nativeQuery = true)
     List<AirportDetails> findByCityId(int cityId);
 
-    @Query(value = "SELECT * FROM airportdetails WHERE state_id = ?1", nativeQuery = true)
+    @Query(value = "SELECT * FROM airport_details WHERE state_id = ?1", nativeQuery = true)
     List<AirportDetails> findByStateId(int stateId);
 
-    @Query(value = "SELECT * FROM airportdetails WHERE airport_code = ?1", nativeQuery = true)
+    @Query(value = "SELECT * FROM airport_details WHERE airport_code = ?1", nativeQuery = true)
     AirportDetails findByAirportCode(String code);
 
     @Modifying
     @Transactional
-    @Query(value = "DELETE FROM airportdetails WHERE airport_id = ?1", nativeQuery = true)
+    @Query(value = "DELETE FROM airport_details WHERE airport_id = ?1", nativeQuery = true)
     void deleteByAirportId(int airportId);
 }
