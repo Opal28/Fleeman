@@ -9,35 +9,22 @@ import jakarta.persistence.*;
 public class InvoiceHeaderTable {
     
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer invoiceId;
     
     private Timestamp invoiceDate;
     
     private Integer bookingId;
     
-    private Float rate;
-    
-    private Date handoverDate;
-    
-    private Date returnDate; // Scheduled return date
-    
     private Date actualReturnDate; // New column for actual return date
     
     @Column(length = 60)
-    private String pickupLocation;
-    
-    @Column(length = 60)
     private String dropLocation;
-    
-    @OneToOne
-    @JoinColumn(name = "member_id", referencedColumnName = "member_id", foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
-    private MemberDetails member;
 
-
-    
     private Short carId;
     
-    private Float rentalAmount;
+    private Float CarrentalAmount;
+    private Float AddonrentalAmount;
 
     /* Getters and Setters */
     public Integer getInvoiceId() {
@@ -61,26 +48,6 @@ public class InvoiceHeaderTable {
         this.bookingId = bookingId;
     }
 
-    public Float getRate() {
-        return rate;
-    }
-    public void setRate(Float rate) {
-        this.rate = rate;
-    }
-
-    public Date getHandoverDate() {
-        return handoverDate;
-    }
-    public void setHandoverDate(Date handoverDate) {
-        this.handoverDate = handoverDate;
-    }
-
-    public Date getReturnDate() {
-        return returnDate;
-    }
-    public void setReturnDate(Date returnDate) {
-        this.returnDate = returnDate;
-    }
 
     public Date getActualReturnDate() {
         return actualReturnDate;
@@ -89,22 +56,12 @@ public class InvoiceHeaderTable {
         this.actualReturnDate = actualReturnDate;
     }
 
-    public String getPickupLocation() {
-        return pickupLocation;
-    }
-    public void setPickupLocation(String pickupLocation) {
-        this.pickupLocation = pickupLocation;
-    }
-
     public String getDropLocation() {
         return dropLocation;
     }
     public void setDropLocation(String dropLocation) {
         this.dropLocation = dropLocation;
     }
-
-    public MemberDetails getMember() { return member; }
-    public void setMember(MemberDetails member) { this.member = member; }
 
 
     public Short getCarId() {
@@ -115,9 +72,15 @@ public class InvoiceHeaderTable {
     }
 
     public Float getRentalAmount() {
-        return rentalAmount;
+        return CarrentalAmount;
     }
     public void setRentalAmount(Float rentalAmount) {
-        this.rentalAmount = rentalAmount;
+        this.CarrentalAmount = rentalAmount;
     }
+	public Float getAddonrentalAmount() {
+		return AddonrentalAmount;
+	}
+	public void setAddonrentalAmount(Float addonrentalAmount) {
+		AddonrentalAmount = addonrentalAmount;
+	}
 }

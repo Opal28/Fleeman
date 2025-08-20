@@ -19,5 +19,7 @@ public interface BookingDetailsRepository extends JpaRepository<BookingDetails, 
 	
 	@Query("SELECT b FROM BookingDetails b WHERE b.bookingId  IN (SELECT c.bookingId FROM BookingConfirmationDetails c)")
 	List<BookingDetails> findConfirmedBookings();
+	
+	List<BookingDetails> findByMember_MemberId(String memberId);
 
 }

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
+@CrossOrigin(origins ="*")
 @RestController
 @RequestMapping("/api/booking-confirmations")
 public class BookingConfirmationDetailsController {
@@ -29,8 +29,6 @@ public class BookingConfirmationDetailsController {
             return ResponseEntity.badRequest().body(null); // or create a custom error response
         }
     }
-
-
 
 
     @GetMapping("/{id}")

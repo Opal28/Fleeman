@@ -1,64 +1,42 @@
 package com.example.controller;
 
-import com.example.models.InvoiceHeaderTable;
+import com.example.dto.InvoiceRequestDTO;
+import com.example.dto.InvoiceResponseDTO;
+import com.example.models.BookingDetails;
+import com.example.models.VehicleDetails;
 import com.example.service.InvoiceHeaderTableService;
-import org.springframework.http.ResponseEntity;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
-
+@CrossOrigin(origins ="*")
 @RestController
 @RequestMapping("/api/invoices")
 public class InvoiceHeaderTableController {
 
-    private final InvoiceHeaderTableService service;
+    @Autowired
+    private InvoiceHeaderTableService service;
 
-    public InvoiceHeaderTableController(InvoiceHeaderTableService service) {
-        this.service = service;
+    @PostMapping  // No need to repeat /api/invoices here
+    public InvoiceResponseDTO createInvoice(@RequestBody InvoiceRequestDTO request) {
+        return service.create(request);  // use 'service', not 'invoiceHeaderTableService'
     }
-
-    @PostMapping
-    public ResponseEntity<InvoiceHeaderTable> create(@RequestBody InvoiceHeaderTable invoice) {
-        return ResponseEntity.ok(service.create(invoice));
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<InvoiceHeaderTable> getById(@PathVariable Integer id) {
-        InvoiceHeaderTable invoice = service.getById(id);
+    
+    @GetMapping("/{invoiceId}")
+    public InvoiceResponseDTO getInvoiceById(@PathVariable("invoiceId") Integer invoiceId) {
+        InvoiceResponseDTO invoice = service.getById(invoiceId);
         if (invoice == null) {
-            return ResponseEntity.notFound().build();
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Invoice not found");
         }
-        return ResponseEntity.ok(invoice);
+        return invoice;
     }
-
-    @GetMapping("/by-booking/{bookingId}")
-    public ResponseEntity<List<InvoiceHeaderTable>> getByBookingId(@PathVariable Integer bookingId) {
-        return ResponseEntity.ok(service.getByBookingId(bookingId));
-    }
-
-    @GetMapping("/by-member/{memberId}")
-    public ResponseEntity<List<InvoiceHeaderTable>> getByMemberId(@PathVariable String memberId) {
-        return ResponseEntity.ok(service.getByMemberId(memberId));
+    @GetMapping("/booking/{bookingId}")
+    public InvoiceResponseDTO getInvoiceByBookingId(@PathVariable("bookingId") Integer bookingId) {
+        return service.getByBookingId(bookingId);
     }
 
 
-    @GetMapping
-    public ResponseEntity<List<InvoiceHeaderTable>> listAll() {
-        return ResponseEntity.ok(service.listAll());
-    }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<InvoiceHeaderTable> update(@PathVariable Integer id, @RequestBody InvoiceHeaderTable updated) {
-        InvoiceHeaderTable result = service.update(id, updated);
-        if (result == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(result);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Integer id) {
-        service.delete(id);
-        return ResponseEntity.noContent().build();
-    }
 }

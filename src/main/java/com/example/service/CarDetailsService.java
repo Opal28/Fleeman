@@ -16,6 +16,9 @@ public interface CarDetailsService {
 	void deleteCar(Integer carId);
 	//Get all cars by vehicle ID
 	List<CarDetailsDTO> getCarsByVehicleId(Long vehicleId);
+	
+	void updateFuelStatusByCarId(Integer carId, String fuelStatus);
+
 
 	
 

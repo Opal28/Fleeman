@@ -1,11 +1,14 @@
 package com.example.service;
 
 import com.example.dto.BookingSummaryDTO;
+
 import com.example.dto.UserBookingRequestDTO;
 import com.example.models.BookingDetails;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.data.jpa.repository.Query;
 
 public interface BookingDetailsService {
     BookingDetails saveBooking(BookingDetails bookingDetails);
@@ -15,6 +18,7 @@ public interface BookingDetailsService {
     BookingDetails updateBooking(Integer bookingId, BookingDetails bookingDetails);
     void deleteBooking(Integer bookingId);
     void createBooking(UserBookingRequestDTO request);
-    List<BookingDetails> getUnconfirmedBookings();
+   
+   List<BookingDetails> getUnconfirmedBookings();
     List<BookingDetails> getConfirmedBookings();
 }

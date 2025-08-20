@@ -95,6 +95,16 @@ public class CarDetailsServiceImpl implements CarDetailsService {
 		car = carRepo.save(car);
 		return toDTO(car);
 	}
+	
+	@Override
+	public void updateFuelStatusByCarId(Integer carId, String fuelStatus) {
+	    CarDetails car = carRepo.findById(carId)
+	        .orElseThrow(() -> new RuntimeException("Car not found with ID: " + carId));
+	    
+	    car.setFuelStatus(fuelStatus);
+	    carRepo.save(car);
+	}
+
 
 	@Override
 	public CarDetailsDTO updateCar(Integer carId, CarDetailsDTO carDto) {

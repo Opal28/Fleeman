@@ -58,7 +58,18 @@ public class CarDetailsController {
 	    List<CarDetailsDTO> cars = carService.getCarsByVehicleId(vehicleId);
 	    return ResponseEntity.ok(cars);
 	}
+	
+	@PutMapping("/{carId}/fuel-status")
+	public ResponseEntity<String> updateFuelStatus(
+	        @PathVariable("carId") Integer carId,
+	        @RequestParam("fuelStatus") String fuelStatus) {
+	    try {
+	        carService.updateFuelStatusByCarId(carId, fuelStatus);
+	        return ResponseEntity.ok("Fuel status updated successfully for car ID: " + carId);
+	    } catch (RuntimeException e) {
+	        return ResponseEntity.status(404).body("Error: " + e.getMessage());
+	    }
+	}
 
+	}
 
-
-}

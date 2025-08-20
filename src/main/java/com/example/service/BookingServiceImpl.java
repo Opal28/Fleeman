@@ -13,10 +13,8 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Date;
 import java.sql.Timestamp;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
@@ -41,15 +39,11 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public void createBookingWithMemberId(String memberId, UserBookingRequestDTO requestDTO) {
-        // Step 1: Check if member exists
-        Optional<MemberDetails> optionalMember = memberRepo.findById(memberId);
-        if (optionalMember.isEmpty()) {
-            throw new RuntimeException("Member not found with ID: " + memberId);
-        }
+        // Step 1: Validate member
+        MemberDetails member = memberRepo.findById(memberId)
+                .orElseThrow(() -> new RuntimeException("Member not found with ID: " + memberId));
 
-        MemberDetails member = optionalMember.get();
-
-        // Step 2: Get user details
+        // Step 2: Validate and extract user info
         UserDetailsDTO user = requestDTO.getUserDetails();
         if (user == null) {
             throw new RuntimeException("User details are required to create booking");
@@ -60,9 +54,13 @@ public class BookingServiceImpl implements BookingService {
         LocalDate returnDate = convertToLocalDate(requestDTO.getReturnDate());
 
         // Step 4: Get Vehicle and calculate base rate
-        Long vehicleId = Long.parseLong(requestDTO.getVehicleId());
+        Long vehicleId = requestDTO.getVehicleId();
+        if (vehicleId == null) {
+            throw new RuntimeException("Vehicle ID is required");
+        }
+
         VehicleDetails vehicle = vehicleRepo.findById(vehicleId)
-                .orElseThrow(() -> new RuntimeException("Vehicle not found"));
+                .orElseThrow(() -> new RuntimeException("Vehicle not found with ID: " + vehicleId));
 
         float baseRate = RateCalculator.calculateRate(
                 pickupDate,
@@ -84,15 +82,15 @@ public class BookingServiceImpl implements BookingService {
 
         float totalRate = baseRate + addonTotal;
 
-        // Step 6: Create booking
+        // Step 6: Create and save booking
         BookingDetails booking = new BookingDetails();
         booking.setBookingDate(Timestamp.valueOf(LocalDateTime.now()));
         booking.setPickupLocation(user.getAddress1());
         booking.setDropLocation(user.getAddress2());
         booking.setPickupDate(Date.valueOf(pickupDate));
         booking.setReturnDate(Date.valueOf(returnDate));
-        booking.setVehicleId(requestDTO.getVehicleId());
-        booking.setRate(totalRate); // ✅ computed total rate
+        booking.setVehicleId(vehicleId);
+        booking.setRate(totalRate);
         booking.setRateType(RateType.valueOf(requestDTO.getRateType().toUpperCase()));
         booking.setMember(member);
 
@@ -104,8 +102,7 @@ public class BookingServiceImpl implements BookingService {
 
         try {
             if (input.contains("T")) {
-                LocalDateTime dateTime = LocalDateTime.parse(input, dateTimeFormatter);
-                return dateTime.toLocalDate();
+                return LocalDateTime.parse(input, dateTimeFormatter).toLocalDate();
             } else {
                 return LocalDate.parse(input, dateFormatter);
             }
@@ -119,11 +116,6 @@ public class BookingServiceImpl implements BookingService {
         return bookingRepo.save(bookingDetails);
     }
 
-//    @Override
-//    public Optional<BookingDetails> getBookingById(Integer bookingId) {
-//        return bookingRepo.findById(bookingId);
-//    }
-    
     public BookingDetails getBookById(Integer bookingId) {
         return bookingRepo.findById(bookingId)
                 .orElseThrow(() -> new RuntimeException("Booking not found with ID: " + bookingId));

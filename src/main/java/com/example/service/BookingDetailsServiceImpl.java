@@ -3,20 +3,10 @@ package com.example.service;
 import com.example.dto.BookingSummaryDTO;
 import com.example.dto.UserBookingRequestDTO;
 import com.example.dto.UserDetailsDTO;
-import com.example.models.BookingDetails;
-import com.example.models.MemberDetails;
-import com.example.models.VehicleDetails;
-import com.example.models.AddonDetails;
-import com.example.models.AuthRoles;
-import com.example.repository.BookingDetailsRepository;
-import com.example.repository.MemberDetailsRepository;
-import com.example.repository.VehicleDetailsRepository;
-import com.example.repository.AddOnDetailsRepository;
-import com.example.repository.AuthRolesRepository;
+import com.example.models.*;
+import com.example.repository.*;
 import com.example.utils.RateCalculator;
 import com.example.utils.RateType;
-import com.example.service.BookingDetailsService;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -26,8 +16,8 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Optional;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class BookingDetailsServiceImpl implements BookingDetailsService {
@@ -40,10 +30,10 @@ public class BookingDetailsServiceImpl implements BookingDetailsService {
 
     @Autowired
     private AuthRolesRepository roleRepo;
-    
+
     @Autowired
     private VehicleDetailsRepository vehicleRepo;
-    
+
     @Autowired
     private AddOnDetailsRepository addonRepo;
 
@@ -57,7 +47,6 @@ public class BookingDetailsServiceImpl implements BookingDetailsService {
         MemberDetails member;
 
         Optional<MemberDetails> optionalMember = memberRepo.findByEmail(email);
-
         if (optionalMember.isPresent()) {
             member = optionalMember.get();
             if (!member.isRegistered()) {
@@ -101,10 +90,13 @@ public class BookingDetailsServiceImpl implements BookingDetailsService {
         LocalDate returnDate = parseDate(request.getReturnDate()).toLocalDate();
 
         // Fetch vehicle details
-        Long vehicleId = Long.parseLong(request.getVehicleId());
-        VehicleDetails vehicle = vehicleRepo.findById(vehicleId)
-            .orElseThrow(() -> new RuntimeException("Vehicle not found"));
+        Long vehicleId = request.getVehicleId();
+        if (vehicleId == null) {
+            throw new RuntimeException("Vehicle ID cannot be null");
+        }
 
+        VehicleDetails vehicle = vehicleRepo.findById(vehicleId)
+                .orElseThrow(() -> new RuntimeException("Vehicle not found"));
 
         // Calculate base rate
         float baseRate = RateCalculator.calculateRate(
@@ -120,7 +112,7 @@ public class BookingDetailsServiceImpl implements BookingDetailsService {
         if (request.getSelectedAddons() != null) {
             for (String addonId : request.getSelectedAddons()) {
                 AddonDetails addon = addonRepo.findById(Short.parseShort(addonId))
-                        .orElseThrow(() -> new RuntimeException("Addon not found"));
+                        .orElseThrow(() -> new RuntimeException("Addon not found: " + addonId));
                 addonTotal += addon.getAddOnPrice();
             }
         }
@@ -134,29 +126,21 @@ public class BookingDetailsServiceImpl implements BookingDetailsService {
         booking.setDropLocation(user.getSelectedReturnHub());
         booking.setPickupDate(Date.valueOf(pickupDate));
         booking.setReturnDate(Date.valueOf(returnDate));
-        booking.setVehicleId(request.getVehicleId());
+        booking.setVehicleId(vehicleId);
         booking.setRate(totalRate);
         booking.setRateType(RateType.valueOf(request.getRateType().toUpperCase()));
         booking.setMember(member);
 
         bookingRepo.save(booking);
-
     }
 
-
-    /**
-     * Parse a date string in either 'yyyy-MM-dd' or 'yyyy-MM-ddTHH:mm:ss' format to SQL Date.
-     */
     private Date parseDate(String input) {
         if (input == null || input.isBlank()) return null;
-
         try {
             if (input.contains("T")) {
-                // e.g. 2025-08-01T10:00:00
                 LocalDateTime dateTime = LocalDateTime.parse(input, dateTimeFormatter);
                 return Date.valueOf(dateTime.toLocalDate());
             } else {
-                // e.g. 2025-08-01
                 LocalDate date = LocalDate.parse(input, dateFormatter);
                 return Date.valueOf(date);
             }
@@ -175,11 +159,6 @@ public class BookingDetailsServiceImpl implements BookingDetailsService {
         return bookingRepo.save(bookingDetails);
     }
 
-//    @Override
-//    public Optional<BookingDetails> getBookingById(Integer bookingId) {
-//        return bookingRepo.findById(bookingId);
-//    }
-
     @Override
     public List<BookingDetails> getAllBookings() {
         return bookingRepo.findAll();
@@ -192,16 +171,14 @@ public class BookingDetailsServiceImpl implements BookingDetailsService {
             return bookingRepo.save(bookingDetails);
         }).orElseThrow(() -> new RuntimeException("Booking not found with ID: " + bookingId));
     }
-    
-   
+
     public List<BookingDetails> getUnconfirmedBookings() {
         return bookingRepo.findUnconfirmedBookings();
     }
-    
+
     public List<BookingDetails> getConfirmedBookings() {
         return bookingRepo.findConfirmedBookings();
     }
-
 
     @Override
     public void deleteBooking(Integer bookingId) {
@@ -210,29 +187,23 @@ public class BookingDetailsServiceImpl implements BookingDetailsService {
         }
         bookingRepo.deleteById(bookingId);
     }
-    
+
     public BookingSummaryDTO getBookingById(Integer bookingId) {
         BookingDetails booking = bookingRepo.findById(bookingId)
                 .orElseThrow(() -> new RuntimeException("Booking not found"));
 
         String memberName = booking.getMember().getFirstName() + " " + booking.getMember().getLastName();
-
         String pickupDate = booking.getPickupDate() != null
                 ? new SimpleDateFormat("yyyy-MM-dd").format(booking.getPickupDate())
                 : null;
 
-        String vehicleId = booking.getVehicleId();
+        Long vehicleId = booking.getVehicleId();
         String vehicleType = null;
 
         if (vehicleId != null) {
-            try {
-                long vid = Long.parseLong(vehicleId);
-                VehicleDetails vehicle = vehicleRepo.findById(vid).orElse(null);
-                if (vehicle != null) {
-                    vehicleType = vehicle.getVehicleType();
-                }
-            } catch (NumberFormatException e) {
-                // Optional: log invalid vehicleId
+            VehicleDetails vehicle = vehicleRepo.findById(vehicleId).orElse(null);
+            if (vehicle != null) {
+                vehicleType = vehicle.getVehicleType();
             }
         }
 

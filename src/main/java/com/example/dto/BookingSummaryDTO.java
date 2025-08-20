@@ -7,13 +7,13 @@ public class BookingSummaryDTO {
     private String memberName;
     private String pickupLocation;
     private String pickupDate;
-    private String vehicleId;
+    private Long vehicleId;
     private String vehicleType;
 
     public BookingSummaryDTO() {}
 
     public BookingSummaryDTO(Integer bookingId, String memberName, String pickupLocation,
-                             String pickupDate, String vehicleId, String vehicleType) {
+                             String pickupDate, Long vehicleId, String vehicleType) {
         this.bookingId = bookingId;
         this.memberName = memberName;
         this.pickupLocation = pickupLocation;
@@ -54,11 +54,11 @@ public class BookingSummaryDTO {
 		this.pickupDate = pickupDate;
 	}
 
-	public String getVehicleId() {
+	public Long getVehicleId() {
 		return vehicleId;
 	}
 
-	public void setVehicleId(String vehicleId) {
+	public void setVehicleId(Long vehicleId) {
 		this.vehicleId = vehicleId;
 	}
 

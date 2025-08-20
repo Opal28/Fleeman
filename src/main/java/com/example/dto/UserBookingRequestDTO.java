@@ -2,11 +2,16 @@ package com.example.dto;
 
 import java.util.List;
 
+import org.springframework.stereotype.Component;
+import org.springframework.web.context.annotation.RequestScope;
+
+@Component
+@RequestScope
 public class UserBookingRequestDTO {
     private UserDetailsDTO userDetails;
     private String pickupDate;
     private String returnDate;
-    private String vehicleId;
+    private Long vehicleId;
     private float rate;
     private String rateType;
     private List<String> selectedAddons;
@@ -34,10 +39,10 @@ public class UserBookingRequestDTO {
 	public void setReturnDate(String returnDate) {
 		this.returnDate = returnDate;
 	}
-	public String getVehicleId() {
+	public Long getVehicleId() {
 		return vehicleId;
 	}
-	public void setVehicleId(String vehicleId) {
+	public void setVehicleId(Long vehicleId) {
 		this.vehicleId = vehicleId;
 	}
 	public float getRate() {

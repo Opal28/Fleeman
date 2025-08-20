@@ -25,7 +25,8 @@ public class BookingDetails {
     private Timestamp bookingDate;
 
     @Column(length = 60)
-    private String vehicleId;
+    
+    private Long vehicleId;
 
     private Float rate;
 
@@ -67,12 +68,12 @@ public class BookingDetails {
         this.bookingDate = bookingDate;
     }
 
-    public String getVehicleId() {
+    public Long getVehicleId() {
         return vehicleId;
     }
 
-    public void setVehicleId(String vehicleId) {
-        this.vehicleId = vehicleId;
+    public void setVehicleId(Long VehicleId) {
+        this.vehicleId = VehicleId;
     }
 
     public Float getRate() {
